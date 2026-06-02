@@ -12,6 +12,15 @@ export default function AdminReportsPage() {
           <Button type="button" variant="outline">Export campaign report</Button>
         </div>
       </Card>
+      <Card className="space-y-3">
+        <h3 className="text-xl font-semibold">Report coverage</h3>
+        <ul className="grid gap-2 text-sm leading-7 text-muted-foreground md:grid-cols-2">
+          <li>• Donation totals, recurring revenue, and receipt status</li>
+          <li>• Volunteer approvals, hours, and certificates</li>
+          <li>• Event attendance, registrations, and featured content</li>
+          <li>• Campaign progress and sponsorship conversions</li>
+        </ul>
+      </Card>
     </div>
   );
 }

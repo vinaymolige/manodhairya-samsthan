@@ -16,6 +16,10 @@ export default function AdminCampaignsPage() {
         </div>
         <Button type="button">New campaign</Button>
       </Card>
+      <Card className="space-y-3">
+        <h3 className="text-xl font-semibold">Campaign planning</h3>
+        <p className="text-sm leading-7 text-muted-foreground">Set a target, publish a compelling story, add progress media, and connect the campaign to sponsorship tiers or special drives.</p>
+      </Card>
       <div className="grid gap-4 lg:grid-cols-3">
         {campaigns.map((campaign) => (
           <Card key={campaign.title} className="space-y-4">

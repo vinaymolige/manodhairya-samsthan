@@ -5,6 +5,7 @@ export default function AdminNotificationsPage() {
     <div className="space-y-6">
       <Card className="space-y-4">
         <h2 className="text-2xl font-semibold">Notifications</h2>
+        <p className="text-sm text-muted-foreground">Send updates to volunteers, donors, sponsors, and internal teams with accessible, concise notifications.</p>
         <div className="grid gap-4 md:grid-cols-2">
           <div><Label>Title</Label><Input defaultValue="Program update" /></div>
           <div><Label>Audience</Label><Input defaultValue="Volunteers, donors, and sponsors" /></div>

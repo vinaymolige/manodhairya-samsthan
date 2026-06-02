@@ -11,6 +11,15 @@ export default function AdminCertificatesPage() {
           <Button type="button" variant="outline">Generate donor receipt</Button>
         </div>
       </Card>
+      <Card className="space-y-3">
+        <h3 className="text-xl font-semibold">Certificate workflow</h3>
+        <ul className="grid gap-2 text-sm leading-7 text-muted-foreground md:grid-cols-2">
+          <li>• Select volunteer or donor record</li>
+          <li>• Merge participation dates and hours</li>
+          <li>• Export PDF with NGO branding</li>
+          <li>• Store issuance history for audits</li>
+        </ul>
+      </Card>
     </div>
   );
 }

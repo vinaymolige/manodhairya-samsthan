@@ -18,6 +18,10 @@ const tasks = [
 export default function AdminPage() {
   return (
     <div className="space-y-6">
+      <Card className="space-y-3 border-primary/20 bg-primary/5">
+        <h2 className="text-2xl font-semibold">Operations overview</h2>
+        <p className="text-sm leading-7 text-muted-foreground">Monitor donations, volunteers, events, reports, and content management from one accessible dashboard. All modules are structured for Spring Boot API integration and role-based protection.</p>
+      </Card>
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
         {stats.map((item) => (
           <Card key={item.label} className="space-y-3">

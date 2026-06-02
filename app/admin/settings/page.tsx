@@ -5,6 +5,7 @@ export default function AdminSettingsPage() {
     <div className="space-y-6">
       <Card className="space-y-4">
         <h2 className="text-2xl font-semibold">Site settings</h2>
+        <p className="text-sm text-muted-foreground">Update brand details, contact endpoints, WhatsApp invite links, and default language behavior from one place.</p>
         <div className="grid gap-4 md:grid-cols-2">
           <div><Label htmlFor="site-name">Site name</Label><Input id="site-name" defaultValue="Manodhairya Samsthanam" /></div>
           <div><Label htmlFor="default-language">Default language</Label><Input id="default-language" defaultValue="English" /></div>
@@ -18,6 +19,10 @@ export default function AdminSettingsPage() {
       <Card className="space-y-3">
         <h3 className="text-xl font-semibold">Notifications, security, and exports</h3>
         <p className="text-sm text-muted-foreground">Configure email notifications, audit logs, content moderation, and data export tools here.</p>
+      </Card>
+      <Card className="space-y-3">
+        <h3 className="text-xl font-semibold">Operational safety</h3>
+        <p className="text-sm leading-7 text-muted-foreground">Keep admin-only changes behind role checks, audit all publish actions, and store secrets exclusively in the server environment.</p>
       </Card>
     </div>
   );

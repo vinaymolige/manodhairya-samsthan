@@ -16,6 +16,15 @@ export default function AdminEventsPage() {
         </div>
         <Button type="button">Create event</Button>
       </Card>
+      <Card className="space-y-3">
+        <h3 className="text-xl font-semibold">Event publishing checklist</h3>
+        <ul className="grid gap-2 text-sm leading-7 text-muted-foreground md:grid-cols-2">
+          <li>• Add event description, agenda, and category</li>
+          <li>• Mark featured events for homepage promotion</li>
+          <li>• Attach photo/video albums after the event</li>
+          <li>• Track volunteer signups and attendance</li>
+        </ul>
+      </Card>
       <div className="grid gap-4 md:grid-cols-3">
         {items.map((item) => (
           <Card key={item.title} className="space-y-3">

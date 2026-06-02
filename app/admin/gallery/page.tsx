@@ -12,6 +12,10 @@ export default function AdminGalleryPage() {
         </div>
         <Button type="button">Upload media</Button>
       </Card>
+      <Card className="space-y-3">
+        <h3 className="text-xl font-semibold">Media guidelines</h3>
+        <p className="text-sm leading-7 text-muted-foreground">Use descriptive filenames, meaningful alt text, transcript links for videos, and assign each asset to an album for easy search and reuse.</p>
+      </Card>
       <div className="grid gap-4 md:grid-cols-3">
         {albums.map((album) => (
           <Card key={album} className="space-y-3">

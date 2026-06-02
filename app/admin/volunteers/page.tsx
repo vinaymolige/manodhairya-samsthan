@@ -14,7 +14,19 @@ export default function AdminVolunteersPage() {
           <h2 className="text-2xl font-semibold">Manage volunteers</h2>
           <p className="text-sm text-muted-foreground">Approve applications, track hours, issue certificates, and manage badges.</p>
         </div>
-        <Button type="button">Export CSV</Button>
+        <div className="flex gap-2">
+          <Button type="button" variant="outline">Review pending</Button>
+          <Button type="button">Export CSV</Button>
+        </div>
+      </Card>
+      <Card className="space-y-3">
+        <h3 className="text-xl font-semibold">Volunteer workflow</h3>
+        <ol className="grid gap-2 text-sm leading-7 text-muted-foreground md:grid-cols-2">
+          <li>1. Receive registration form</li>
+          <li>2. Verify category, skills, and availability</li>
+          <li>3. Approve, assign shifts, and send WhatsApp invite</li>
+          <li>4. Track hours and generate participation certificates</li>
+        </ol>
       </Card>
       <div className="grid gap-4">
         {volunteers.map((volunteer) => (

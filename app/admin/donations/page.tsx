@@ -13,6 +13,14 @@ export default function AdminDonationsPage() {
         <h2 className="text-2xl font-semibold">Manage donations</h2>
         <p className="text-sm text-muted-foreground">Track one-time and recurring donations, receipts, anonymous donors, and campaign attribution.</p>
       </Card>
+      <Card className="space-y-3">
+        <h3 className="text-xl font-semibold">Donation operations</h3>
+        <div className="grid gap-3 text-sm text-muted-foreground md:grid-cols-3">
+          <div className="rounded-2xl border border-border p-4">Verify Razorpay payments and webhook updates.</div>
+          <div className="rounded-2xl border border-border p-4">Issue tax receipts and donor appreciation letters.</div>
+          <div className="rounded-2xl border border-border p-4">Track campaign attribution and recurring revenue.</div>
+        </div>
+      </Card>
       <div className="grid gap-4">
         {donations.map((item) => (
           <Card key={item.donor} className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">

@@ -7,7 +7,8 @@ Production-ready NGO management platform and public website for blind and visual
 - Next.js 15 App Router + TypeScript
 - Tailwind CSS-based responsive UI
 - Accessibility-first design with keyboard support, skip links, focus states, contrast mode, and screen-reader-friendly semantics
-- Supabase-ready backend structure
+- Spring Boot backend scaffold for single-deployable packaging
+- Supabase-ready data model and migration scripts
 - Razorpay donation flow scaffolding
 - Public website pages for Home, About, Events, Activity, Gallery, Volunteer, Donate, Sponsor, Stories, Health, and Contact
 - Admin dashboard for volunteers, donations, campaigns, events, gallery, and settings
@@ -97,7 +98,26 @@ npm run build
 npm start
 ```
 
-Deploy to Vercel by importing the repository and setting the environment variables above.
+### Single deployable Spring Boot option
+
+This repo now includes a `backend/` Spring Boot application intended to own the APIs and serve the packaged frontend in one JAR.
+
+Recommended flow:
+
+```bash
+npm install
+npm run build:full
+```
+
+Then package and run the backend:
+
+```bash
+mvn -f backend/pom.xml spring-boot:run
+```
+
+For production, build the JAR and deploy the generated artifact from `backend/target/`.
+
+Deploy to Vercel only if you want the frontend alone; the Spring Boot path is the single-deployable option.
 
 ## Database schema
 
@@ -141,6 +161,9 @@ Sends an admin notification email.
 
 ### `POST /api/payments/webhook`
 Verifies Razorpay webhook signatures and updates donation status.
+
+### `GET /api/health`
+Simple backend health check for the Spring Boot service.
 
 ## Accessibility notes
 

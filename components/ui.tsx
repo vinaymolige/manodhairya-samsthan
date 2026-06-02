@@ -35,9 +35,9 @@ export function Button({ className, variant, size, asChild = false, children, ..
   const classes = buttonStyles(variant, size, className);
 
   if (asChild && React.isValidElement(children)) {
-    return React.cloneElement(children, {
-      ...children.props,
-      className: cn(children.props.className, classes)
+    const child = children as React.ReactElement<{ className?: string }>;
+    return React.cloneElement(child, {
+      className: cn(child.props.className, classes)
     });
   }
 

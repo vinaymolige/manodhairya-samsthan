@@ -5,7 +5,7 @@ import Link from "next/link";
 import { Menu, MoonStar, SunMedium, PhoneCall } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useTheme } from "next-themes";
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import { navItems, socialLinks } from "@/lib/data";
 import { Button, Container, Card } from "@/components/ui";
 import { AccessibilityToolbar } from "@/components/accessibility-toolbar";
@@ -65,7 +65,9 @@ export function SiteHeader() {
             <SunMedium className="h-5 w-5 dark:hidden" />
             <MoonStar className="hidden h-5 w-5 dark:block" />
           </Button>
-          <LanguageToggle />
+          <Suspense fallback={<div className="h-10 w-24 rounded-full bg-muted" aria-hidden="true" />}>
+            <LanguageToggle />
+          </Suspense>
         </div>
 
         <button
