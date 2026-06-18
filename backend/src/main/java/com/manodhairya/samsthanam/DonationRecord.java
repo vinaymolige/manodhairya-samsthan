@@ -8,45 +8,34 @@ import java.math.BigDecimal;
 @Entity
 @Table(name = "donations")
 public class DonationRecord extends BaseEntity {
-  @Column(nullable = false)
-  String email;
+    public String email;
+    public String donorName;
+    public String phone;
 
-  String donorName;
+    @Column(nullable = false)
+    public BigDecimal amount;
 
-  String phone;
+    public String type;
+    public String campaignSlug;
+    public Boolean anonymousFlag;
+    public String razorpayOrderId;
+    public String checkoutUrl;
+    public String status = "initiated";
+    @Column(columnDefinition = "text")
+    public String webhookPayload;
 
-  @Column(nullable = false, precision = 14, scale = 2)
-  BigDecimal amount;
+    public DonationRecord() {}
 
-  @Column(nullable = false)
-  String type;
-
-  String campaignSlug;
-
-  @Column(nullable = false)
-  boolean anonymous;
-
-  @Column(nullable = false)
-  String status = "PENDING";
-
-  @Column(nullable = false)
-  String orderId;
-
-  @Column(nullable = false)
-  String checkoutUrl;
-
-  protected DonationRecord() {}
-
-  public DonationRecord(String email, String donorName, String phone, BigDecimal amount, String type, String campaignSlug, boolean anonymous, String orderId, String checkoutUrl) {
-    this.email = email;
-    this.donorName = donorName;
-    this.phone = phone;
-    this.amount = amount;
-    this.type = type;
-    this.campaignSlug = campaignSlug;
-    this.anonymous = anonymous;
-    this.orderId = orderId;
-    this.checkoutUrl = checkoutUrl;
-  }
+    public DonationRecord(String email, String donorName, String phone, Double amount, String type, String campaignSlug, Boolean anonymousFlag, String razorpayOrderId, String checkoutUrl) {
+        this.email = email;
+        this.donorName = donorName;
+        this.phone = phone;
+        this.amount = BigDecimal.valueOf(amount == null ? 0.0 : amount);
+        this.type = type;
+        this.campaignSlug = campaignSlug;
+        this.anonymousFlag = anonymousFlag;
+        this.razorpayOrderId = razorpayOrderId;
+        this.checkoutUrl = checkoutUrl;
+    }
 }
 

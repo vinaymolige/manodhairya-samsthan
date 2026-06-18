@@ -2,26 +2,25 @@
   <modelVersion>4.0.0</modelVersion>
 
   <parent>
-	<groupId>org.springframework.boot</groupId>
-	<artifactId>spring-boot-starter-parent</artifactId>
-	<version>3.3.5</version>
-	<relativePath/>
+	<groupId>com.manodhairya</groupId>
+	<artifactId>samsthanam-parent</artifactId>
+	<version>1.0.0</version>
+	<relativePath>../pom.xml</relativePath>
   </parent>
 
-  <groupId>com.manodhairya</groupId>
   <artifactId>samsthanam-backend</artifactId>
-  <version>1.0.0</version>
   <name>samsthanam-backend</name>
   <description>Spring Boot backend for Manodhairya Samsthanam</description>
-
-  <properties>
-	<java.version>21</java.version>
-  </properties>
+  <packaging>jar</packaging>
 
   <dependencies>
 	<dependency>
 	  <groupId>org.springframework.boot</groupId>
 	  <artifactId>spring-boot-starter-web</artifactId>
+	</dependency>
+	<dependency>
+	  <groupId>com.fasterxml.jackson.core</groupId>
+	  <artifactId>jackson-databind</artifactId>
 	</dependency>
 	<dependency>
 	  <groupId>org.springframework.boot</groupId>
@@ -40,8 +39,14 @@
 	  <artifactId>spring-boot-starter-actuator</artifactId>
 	</dependency>
 	<dependency>
+	  <groupId>com.manodhairya</groupId>
+	  <artifactId>samsthanam-bot</artifactId>
+	  <version>${project.version}</version>
+	</dependency>
+	<dependency>
 	  <groupId>org.postgresql</groupId>
 	  <artifactId>postgresql</artifactId>
+	  <version>42.7.11</version>
 	  <scope>runtime</scope>
 	</dependency>
 	<dependency>
@@ -61,6 +66,40 @@
 	  <plugin>
 		<groupId>org.springframework.boot</groupId>
 		<artifactId>spring-boot-maven-plugin</artifactId>
+		<executions>
+		  <execution>
+			<phase>package</phase>
+			<goals>
+			  <goal>repackage</goal>
+			</goals>
+		  </execution>
+		</executions>
+		<configuration>
+		  <mainClass>com.manodhairya.samsthanam.ManodhairyaSamsthanamApplication</mainClass>
+		</configuration>
+	  </plugin>
+	  <plugin>
+		<groupId>org.apache.maven.plugins</groupId>
+		<artifactId>maven-resources-plugin</artifactId>
+		<version>3.3.1</version>
+		<executions>
+		  <execution>
+			<id>copy-ui-build-into-static</id>
+			<phase>process-resources</phase>
+			<goals>
+			  <goal>copy-resources</goal>
+			</goals>
+			<configuration>
+			  <outputDirectory>${project.build.outputDirectory}/static</outputDirectory>
+			  <resources>
+				<resource>
+				  <directory>${project.parent.basedir}/ui/dist</directory>
+				  <filtering>false</filtering>
+				</resource>
+			  </resources>
+			</configuration>
+		  </execution>
+		</executions>
 	  </plugin>
 	</plugins>
   </build>

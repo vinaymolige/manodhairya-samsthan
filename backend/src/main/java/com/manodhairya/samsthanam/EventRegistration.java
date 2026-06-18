@@ -7,32 +7,27 @@ import jakarta.persistence.Table;
 @Entity
 @Table(name = "event_registrations")
 public class EventRegistration extends BaseEntity {
-  @Column(nullable = false)
-  String name;
+    @Column(nullable = false)
+    public String eventSlug;
 
-  @Column(nullable = false)
-  String email;
+    @Column(nullable = false)
+    public String name;
 
-  @Column(nullable = false)
-  String phone;
+    @Column(nullable = false)
+    public String email;
 
-  @Column(nullable = false)
-  String eventSlug;
+    public String phone;
 
-  @Column(nullable = false)
-  String role;
+    public String role = "attendee";
 
-  @Column(nullable = false)
-  String status = "CONFIRMED";
+    public EventRegistration() {}
 
-  protected EventRegistration() {}
-
-  public EventRegistration(String name, String email, String phone, String eventSlug, String role) {
-    this.name = name;
-    this.email = email;
-    this.phone = phone;
-    this.eventSlug = eventSlug;
-    this.role = role;
-  }
+    public EventRegistration(String name, String email, String phone, String eventSlug, String role) {
+        this.name = name;
+        this.email = email;
+        this.phone = phone;
+        this.eventSlug = eventSlug;
+        this.role = role;
+    }
 }
 

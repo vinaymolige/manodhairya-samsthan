@@ -4,10 +4,11 @@ Production-ready NGO management platform and public website for blind and visual
 
 ## What’s included
 
-- Next.js 15 App Router + TypeScript
+- React + Vite UI with TypeScript
 - Tailwind CSS-based responsive UI
 - Accessibility-first design with keyboard support, skip links, focus states, contrast mode, and screen-reader-friendly semantics
-- Spring Boot backend scaffold for single-deployable packaging
+- Spring Boot backend packaged as the executable JAR
+- Auto-starting bot module wired into the backend application context
 - Supabase-ready data model and migration scripts
 - Razorpay donation flow scaffolding
 - Public website pages for Home, About, Events, Activity, Gallery, Volunteer, Donate, Sponsor, Stories, Health, and Contact
@@ -19,16 +20,10 @@ Production-ready NGO management platform and public website for blind and visual
 ## Project structure
 
 ```text
-app/
-components/
-hooks/
-lib/
-services/
-store/
-supabase/
-types/
-admin/
-public/
+ui/
+bot/
+backend/
+pom.xml
 ```
 
 ## Key routes
@@ -85,39 +80,30 @@ NEXT_PUBLIC_DEFAULT_LOCALE=
 ## Local development
 
 ```bash
-npm install
-npm run dev
+mvn clean package
 ```
 
-Open `http://localhost:3000`.
+The root Maven build installs the frontend toolchain, builds the Vite UI, copies the output into Spring Boot static resources, and packages the executable backend JAR.
 
 ## Build and deploy
 
 ```bash
-npm run build
-npm start
+mvn clean package
+java -jar backend/target/samsthanam-backend-1.0.0.jar
 ```
 
 ### Single deployable Spring Boot option
 
-This repo now includes a `backend/` Spring Boot application intended to own the APIs and serve the packaged frontend in one JAR.
+The executable JAR is now produced from the Maven root build.
 
 Recommended flow:
 
 ```bash
-npm install
-npm run build:full
+mvn clean package
+java -jar backend/target/samsthanam-backend-1.0.0.jar
 ```
 
-Then package and run the backend:
-
-```bash
-mvn -f backend/pom.xml spring-boot:run
-```
-
-For production, build the JAR and deploy the generated artifact from `backend/target/`.
-
-Deploy to Vercel only if you want the frontend alone; the Spring Boot path is the single-deployable option.
+This starts the Spring Boot backend, auto-starts the bot bean, and serves the built React UI from the embedded server.
 
 ## Database schema
 
@@ -144,25 +130,25 @@ Row level security is enabled and deny-by-default policies are defined in `supab
 
 ## API documentation
 
-### `POST /api/contact`
+### `POST /api/v1/contact`
 Saves a contact inquiry and sends a confirmation email.
 
-### `POST /api/volunteers`
+### `POST /api/v1/volunteers`
 Creates a volunteer application, stores it in Supabase, and returns the WhatsApp invite link.
 
-### `POST /api/donations`
+### `POST /api/v1/donations`
 Creates a donation record and returns a Razorpay checkout payload.
 
-### `POST /api/events/register`
+### `POST /api/v1/events/register`
 Registers a user for an event and sends a confirmation email.
 
-### `POST /api/admin/notify`
+### `POST /api/v1/admin/notify`
 Sends an admin notification email.
 
-### `POST /api/payments/webhook`
+### `POST /api/v1/payments/webhook`
 Verifies Razorpay webhook signatures and updates donation status.
 
-### `GET /api/health`
+### `GET /api/v1/health`
 Simple backend health check for the Spring Boot service.
 
 ## Accessibility notes

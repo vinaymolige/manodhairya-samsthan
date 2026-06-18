@@ -1,41 +1,31 @@
 {
   "name": "manodhairya-samsthanam",
   "version": "1.0.0",
+  "description": "Maven parent build helpers for Manodhairya Samsthanam",
   "private": true,
+  "packageManager": "npm@10.9.2",
+  "engines": {
+    "node": ">=22.0.0",
+    "npm": ">=10.9.2"
+  },
+  "workspaces": [
+    "ui"
+  ],
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "next lint",
-    "build:backend": "mvn -f backend/pom.xml clean package",
-    "build:full": "npm run build && npm run build:backend",
-    "backend:run": "mvn -f backend/pom.xml spring-boot:run"
+    "dev": "npm run dev --workspace=ui",
+    "build": "npm run build --workspace=ui",
+    "backend:run": "mvn -f backend/pom.xml spring-boot:run",
+    "ui:dev": "npm --prefix ui run dev",
+    "ui:build": "npm --prefix ui run build",
+    "ui:lint": "npm --prefix ui run lint",
+    "build:full": "mvn clean package"
   },
-  "dependencies": {
-    "@hookform/resolvers": "^3.10.0",
-    "@supabase/ssr": "^0.6.1",
-    "@supabase/supabase-js": "^2.49.1",
-    "clsx": "^2.1.1",
-    "date-fns": "^4.1.0",
-    "framer-motion": "^12.4.7",
-    "lucide-react": "^0.510.0",
-    "next": "15.3.3",
-    "next-themes": "^0.4.6",
-    "react": "19.0.0",
-    "react-dom": "19.0.0",
-    "react-hook-form": "^7.55.0",
-    "recharts": "^2.15.1",
-    "sonner": "^2.0.3",
-    "tailwind-merge": "^3.2.0",
-    "zod": "^3.24.3"
-  },
-  "devDependencies": {
-    "@types/node": "^22.15.17",
-    "@types/react": "^19.1.2",
-    "@types/react-dom": "^19.1.2",
-    "autoprefixer": "^10.4.21",
-    "postcss": "^8.5.3",
-    "tailwindcss": "^3.4.17",
-    "typescript": "^5.8.3"
-  }
+  "devDependencies": {},
+  "keywords": [
+    "ngo",
+    "charity",
+    "volunteer",
+    "donations"
+  ]
 }
+

@@ -1,0 +1,11 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="630" rx="48" fill="#0F766E"/>
+  <circle cx="1000" cy="120" r="200" fill="#14B8A6" fill-opacity="0.22"/>
+  <circle cx="180" cy="520" r="220" fill="#FFFFFF" fill-opacity="0.08"/>
+  <text x="80" y="170" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="56" font-weight="700">Manodhairya Samsthanam</text>
+  <text x="80" y="240" fill="#D1FAE5" font-family="Arial, Helvetica, sans-serif" font-size="28">Accessibility-first NGO platform</text>
+  <text x="80" y="320" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="24">Supporting blind and visually impaired students</text>
+  <text x="80" y="360" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="24">through education, healthcare, and mentorship.</text>
+  <rect x="80" y="420" width="360" height="82" rx="24" fill="#FFFFFF" fill-opacity="0.14"/>
+  <text x="116" y="472" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="24">Donors • Volunteers • Students</text>
+</svg>
